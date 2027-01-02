@@ -1,3 +1,66 @@
+------
+2 January 2027  
+Moved To Linux 6.18 (618-r1 To r12)
+
+**Device:**  
+Switched To 6.18 Kernel  
+Fixed Dolby Having No Effect (now switched on with the command of our own DSP)  
+Fixed No Sound On Phones With FourSemi Speakers (also fixes the laggy volume keys and the freezes there)  
+Fixed Silent USB-C Headphones  
+Tuned The Power HAL For schedutil In Place Of WALT  
+Use A PELT Half-Life Of 16 ms (the cpu reacts faster to load)  
+Stop Reading Swap Ahead (not needed with zram)
+
+**Kernel - Common:**  
+Moved From 6.12 To Linux 6.18  
+Upstreamed To Latest Google Patches 6.18-LTS 6.18.70  
+Built With Clang 24.0.1 (r639965)  
+Updated Inbuilt KernelSU Next To 3.5.0 (update the app to 3.5.0 too)  
+Updated BORE Scheduler To 7.0.6  
+Added CASS Scheduler (Sultan)  
+Switched From WALT To schedutil With Sultan's Tuning  
+Backported Newer Scheduler Fixes From Mainline  
+Updated SSG I/O Scheduler (still the default)  
+Faster Binder With Own Memory Caches And Less Waiting On Locks  
+Fixed A Use After Free In binderfs  
+Fixed A Deadlock In ADIOS I/O Scheduler  
+Use fq_codel For Network Queues  
+Use LSE Atomics Everywhere (Sultan)  
+Dropped Old 6.12 Patches That 6.18 Doesn't Need  
+Misc. Fixes
+
+**Kernel - Platform (soc-repo):**  
+Ported All Platform Drivers To Linux 6.18  
+Added cliffs Support To The 6.18 Drivers (clocks, llcc, remoteproc)  
+Fixed Slow Storage On 6.18 (UFS requests complete in the interrupt)  
+Fixed Memory Unmapping In The IOMMU Driver  
+Fixed Memory Bandwidth Scaling Not Starting  
+Added Support For Analog USB-C Headphone Adapters  
+Removed smart_batt And smart_fv From The Battery Driver  
+Misc. Fixes
+
+**Kernel - Modules (vendor drivers):**  
+Ported All Drivers To Linux 6.18  
+Fixed The Recovery Of Stuck Camera Requests  
+Fixed A Use After Free In Mobile Data  
+Fixed Missed Replies In The Wi-Fi Driver  
+Fixed Audio Releasing The Wrong Buffer  
+Added Missing Size Checks In qseecom And tz_log  
+Misc. Fixes
+
+**Kernel - Device Trees:**  
+Ported cliffs And peridot Device Trees To Linux 6.18  
+Added The Cell Sizes 6.18 Needs (Fixed The Reboot At Boot)  
+Gave The USB Controller Three Interrupters (Fixed USB-C Headphones)  
+Linked The Type-C Port To The Audio Switch
+
+**Rom:**  
+Latest Synkaeon android 17 QPR2 sources  
+Added HyperOS Rings Charging Animation  
+Matched The ColorOS Style To ColorOS 17  
+Fixed Folders Jumping To The Top While Opening  
+Fixed The Weights Of One UI Sans
+
 31 December 2026  
 First Release On Linux 6.12 (r1 To r29, marks weeks of continous work)
 
